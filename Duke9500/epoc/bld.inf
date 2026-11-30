@@ -1,0 +1,12 @@
+// bld.inf - Duke9500 (Duke Nukem 3D for the Nokia 9500, Series 80 v2.0 SDK)
+
+PRJ_PLATFORMS
+armi
+
+PRJ_EXPORTS
+
+PRJ_MMPFILES
+
+Duke9500.mmp
+
+PRJ_TESTMMPFILES

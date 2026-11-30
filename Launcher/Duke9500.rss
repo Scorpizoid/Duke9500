@@ -1,0 +1,49 @@
+// Duke9500.rss
+// Resource file for the Duke9500 launcher - Series 80 v2.0 (Nokia 9500 / 9300)
+
+NAME DKLN
+
+#include <eikon.rh>
+#include <eikcore.rsg>
+#include "DukeLaunch.hrh"
+
+RESOURCE RSS_SIGNATURE { }
+
+// The application's caption (the Desk caption itself comes from Duke9500Aif.rss)
+RESOURCE TBUF { buf = "Duke9500"; }
+
+RESOURCE EIK_APP_INFO
+    {
+    menubar = r_dukelaunch_menubar;
+    cba     = r_dukelaunch_cba;
+    }
+
+// Only seen if duke9500.exe or Duke's data can't be found, or the game can't start
+RESOURCE CBA r_dukelaunch_cba
+    {
+    breadth = 80;
+    buttons =
+        {
+        CBA_BUTTON { id = EDukeLaunchCmdStart; txt = "Start"; },
+        CBA_BUTTON { txt = ""; },
+        CBA_BUTTON { txt = ""; },
+        CBA_BUTTON { id = EEikCmdExit; txt = "Exit"; }
+        };
+    }
+
+RESOURCE MENU_BAR r_dukelaunch_menubar
+    {
+    titles =
+        {
+        MENU_TITLE { menu_pane = r_dukelaunch_menu_file; txt = "File"; }
+        };
+    }
+
+RESOURCE MENU_PANE r_dukelaunch_menu_file
+    {
+    items =
+        {
+        MENU_ITEM { command = EDukeLaunchCmdStart; txt = "Start Duke9500"; },
+        MENU_ITEM { command = EEikCmdExit; txt = "Exit"; }
+        };
+    }

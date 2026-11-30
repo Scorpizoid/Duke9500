@@ -1,0 +1,31 @@
+; Duke9500.pkg - SIS package for the Nokia 9500 / 9300 (Series 80 v2.0)
+; Installs the launcher app (caption "Duke9500", Duke's face on the Desk) and the game
+; (duke9500.exe, next to the launcher, which looks there first and starts it).
+;
+; Build both projects first (on the VM):
+;   \Duke9500\Duke9500\epoc:  bldmake bldfiles, abld build armi urel duke9500  (o2, then again)
+;   \Duke9500\Launcher:        bldmake bldfiles, abld build armi urel
+; then, from this folder:  makesis Duke9500.pkg
+;
+; This .txt is the editable master. The real Duke9500.pkg is UTF-16LE + BOM + CRLF,
+; like the other projects. Regenerate after editing:
+;
+;     powershell -Command "[IO.File]::WriteAllText('Duke9500.pkg', ((Get-Content -Raw 'Duke9500.pkg.txt') -replace \"`r?`n\", \"`r`n\"), [Text.Encoding]::Unicode)"
+;
+; NOT included (user-supplied): the game data. Copy duke3d.grp (shareware or full) to
+; \Duke3D\ on the memory card, or C:\Duke3D\.
+;
+#{"Duke9500"},(0x01000A23),1,0,0
+;
+; Launcher application
+"\Symbian\7.0s\S80_DP2_0_SDK\epoc32\release\armi\urel\Duke9500.app" - "!:\System\Apps\Duke9500\Duke9500.app"
+"\Symbian\7.0s\S80_DP2_0_SDK\epoc32\data\z\system\apps\Duke9500\Duke9500.rsc" - "!:\System\Apps\Duke9500\Duke9500.rsc"
+"\Symbian\7.0s\S80_DP2_0_SDK\epoc32\data\z\system\apps\Duke9500\Duke9500.aif" - "!:\System\Apps\Duke9500\Duke9500.aif"
+;
+; The game
+"\Symbian\7.0s\S80_DP2_0_SDK\epoc32\release\armi\urel\duke9500.exe" - "!:\System\Apps\Duke9500\duke9500.exe"
+;
+; The readme and the licences, which must go with every copy
+"..\..\readme.txt" - "!:\System\Apps\Duke9500\readme.txt"
+"..\..\COPYING" - "!:\System\Apps\Duke9500\COPYING"
+"..\..\BUILDLIC.TXT" - "!:\System\Apps\Duke9500\BUILDLIC.TXT"

@@ -1,0 +1,77 @@
+// Duke9500.mmp - Duke Nukem 3D for the Nokia 9500 / 9300 (Series 80 v2.0, Symbian 7.0s)
+//
+// Game and Build engine: Rockbox's Duke3D (Chocolate Duke3D), apps/plugins/sdl/progs/duke3d
+// at Rockbox commit 46c888e (2026-10-26). SDL and the Rockbox calls are gone; the platform
+// layer is Doom9500's and Quake9500's (epocsys.cpp, epocaudio.cpp).
+
+// *** Definitions
+
+TARGET          duke9500.exe
+TARGETTYPE      exe
+SOURCEPATH      ..
+// The art cache is one malloc of up to 12MB (DUKE_CACHE_BYTES), plus the game's own.
+EPOCHEAPSIZE    0x100000 0x1800000
+EPOCSTACKSIZE   0x14000
+
+// *** Source files - Build engine
+
+SOURCE cache.c
+SOURCE draw.c
+SOURCE engine.c
+SOURCE filesystem.c
+SOURCE fixedPoint_math.c
+SOURCE mmulti.c
+SOURCE network.c
+SOURCE tiles.c
+
+// *** Source files - game
+
+SOURCE actors.c
+SOURCE animlib.c
+SOURCE config.c
+SOURCE console.c
+SOURCE control.c
+SOURCE cvar_defs.c
+SOURCE cvars.c
+SOURCE game.c
+SOURCE gamedef.c
+SOURCE global.c
+SOURCE keyboard.c
+SOURCE menues.c
+SOURCE player.c
+SOURCE premap.c
+SOURCE rts.c
+SOURCE scriplib.c
+SOURCE sector.c
+SOURCE sounds.c
+
+// *** Source files - Duke9500 drivers (replace display.c and the audio library for now)
+
+SOURCE display_epoc.c
+SOURCE sys_epoc.c
+SOURCE fx_epoc.c
+SOURCE midi_epoc.c
+SOURCE null_audio.c
+
+// *** Native Symbian layer (from Quake9500)
+
+SOURCE epocsys.cpp
+SOURCE epocaudio.cpp
+
+// ARM: egcc.lib lacks __divdi3 & friends
+SOURCE armrt.c
+
+// *** Include paths
+
+SYSTEMINCLUDE   \epoc32\include \epoc32\include\libc
+USERINCLUDE     ..
+
+// *** Libraries
+
+LIBRARY         egcc.lib
+LIBRARY         euser.lib estlib.lib efsrv.lib
+LIBRARY         ws32.lib fbscli.lib gdi.lib hal.lib
+LIBRARY         mediaclientaudiostream.lib
+// E32Main: posix server thread, argv, then main(). Static, so it is linked before estlib.lib,
+// which has the __crt0 it calls.
+STATICLIBRARY   ecrt0.lib

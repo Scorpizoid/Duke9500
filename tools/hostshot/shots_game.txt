@@ -1,0 +1,11 @@
+40 shot lead
+44 god
+45 weapon 1
+47 pos 29184 43930 -1536 512 308 45
+48 shot alien
+56 weapon 3
+58 pos 15250 53600 -33280 300 292 100
+60 hold 133
+75 shot fight
+82 release 133
+85 quit

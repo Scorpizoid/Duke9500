@@ -1,0 +1,3 @@
+140 shot title
+300 shot menu
+305 quit

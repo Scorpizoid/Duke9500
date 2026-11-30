@@ -1,0 +1,21 @@
+# Never in the repo: the game's data, saves, config and logs
+*.grp
+*.GRP
+*.sav
+duke3d.cfg
+dukelog*.txt
+dukeargs.txt
+
+# Built files
+*.SIS
+*.sis
+*.exe
+*.EXE
+tools/hostshot/out/
+release/
+__pycache__/
+*.pyc
+
+# Kept locally
+upstream/
+blog/

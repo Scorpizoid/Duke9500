@@ -1,0 +1,34 @@
+// Duke9500.mmp
+// Series 80 v2.0 (Nokia 9500 / 9300) - launcher app for Duke9500, after the NES9500
+// and Doom9500 launchers. duke9500.exe is a plain .exe, so it can't sit on the Desk;
+// this small application (caption "Duke9500", Duke's face icon) starts it and quits.
+//
+// Same base name as the game is fine: this project builds ARMI only (as the other
+// launchers do). UID3 is the package UID, 0x01000A23.
+
+TARGET        Duke9500.app
+TARGETTYPE    app
+UID           0x100039CE 0x01000A23
+TARGETPATH    \system\apps\Duke9500
+
+SOURCEPATH    .
+SOURCE        DukeLaunch.cpp
+
+USERINCLUDE   .
+SYSTEMINCLUDE \epoc32\include
+
+RESOURCE      Duke9500.rss
+
+// Desk caption and icon: Duke9500Aif.rss + the Duke's face at the two Series 80 sizes
+// (64x50 Desk, 25x20 small), each followed by its mask (make_icons.py). Depths
+// alternate: c16 for an icon, 1 for its mask.
+AIF           Duke9500.aif . Duke9500Aif.rss c16,1 appicon_64x50.bmp appicon_64x50_mask.bmp appicon_25x20.bmp appicon_25x20_mask.bmp
+
+LIBRARY       euser.lib
+LIBRARY       apparc.lib
+LIBRARY       cone.lib
+LIBRARY       eikcore.lib
+LIBRARY       eikcoctl.lib
+LIBRARY       ws32.lib
+LIBRARY       gdi.lib
+LIBRARY       efsrv.lib

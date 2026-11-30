@@ -1,0 +1,12 @@
+// DukeLaunch.hrh
+// Command IDs shared between Duke9500.rss and DukeLaunch.cpp
+
+#ifndef __DUKELAUNCH_HRH__
+#define __DUKELAUNCH_HRH__
+
+enum TDukeLaunchCommandIds
+    {
+    EDukeLaunchCmdStart = 0x1000    // start duke9500.exe
+    };
+
+#endif // __DUKELAUNCH_HRH__

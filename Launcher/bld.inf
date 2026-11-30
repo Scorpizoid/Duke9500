@@ -1,0 +1,9 @@
+// bld.inf
+// Component description file for the Duke9500 launcher app (Nokia 9500 / 9300)
+
+PRJ_PLATFORMS
+ARMI
+
+PRJ_MMPFILES
+
+Duke9500.mmp
